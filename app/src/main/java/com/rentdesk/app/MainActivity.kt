@@ -19,6 +19,10 @@ import com.rentdesk.app.ui.RentDeskNavGraph
 import com.rentdesk.app.ui.theme.RentDeskTheme
 import com.rentdesk.app.utils.SessionManager
 import dagger.hilt.android.AndroidEntryPoint
+import io.appwrite.services.Account
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -35,6 +39,37 @@ class MainActivity : ComponentActivity() {
 
         // Init Appwrite
         AppwriteClient.init(applicationContext)
+
+
+//        CoroutineScope(Dispatchers.IO).launch {
+//            try {
+//                val account = Account(AppwriteClient.getClient())
+//                val result = account.get()
+//                android.util.Log.d("Appwrite", "✅ Connected! $result")
+//            } catch (e: Exception) {
+//                android.util.Log.e("Appwrite", "❌ Failed: ${e.message}")
+//            }
+//        }
+
+
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val account = Account(AppwriteClient.getClient())
+
+                // Create a test user to verify connection
+                val user = account.create(
+                    userId = io.appwrite.ID.unique(),
+                    email = "test@rentdesk.app",
+                    password = "Test@12345",
+                    name = "Test User"
+                )
+                android.util.Log.d("Appwrite", "✅ Connected! User: ${user.name}")
+
+            } catch (e: io.appwrite.exceptions.AppwriteException) {
+                android.util.Log.e("Appwrite", "Code: ${e.code}")
+                android.util.Log.e("Appwrite", "Message: ${e.message}")
+            }
+        }
 
         setContent {
             RentDeskTheme {

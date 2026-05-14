@@ -1,8 +1,9 @@
 package com.rentdesk.app.utils
 object Constants {
     // ── Appwrite ──────────────────────────────────────────────────────────────
-    const val ENDPOINT          = "https://cloud.appwrite.io/v1"
-    const val PROJECT_ID        = "YOUR_PROJECT_ID"       // ← replace
+    const val ENDPOINT          = "https://fra.cloud.appwrite.io/v1"
+    const val PROJECT_ID        = "69e75b1f00230dbbd028"
+    const val PROJECT_NAME      = "rentDesk"
     const val DATABASE_ID       = "rentdesk_db"
 
     // ── Collections ──────────────────────────────────────────────────────────
